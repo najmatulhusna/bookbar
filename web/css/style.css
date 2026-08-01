@@ -1,0 +1,1012 @@
+/* ===== RESET & BASE ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background: #eef5ff; /* Background biru sangat muda sesuai mockup */
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ===== LAYOUT ===== */
+.container {
+    display: flex;
+    width: 100%;
+}
+
+.main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 30px;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+    width: 240px;
+    background: #bce7ff; /* Biru muda sidebar */
+    height: 100vh;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    border-radius: 0 30px 30px 0;
+    position: sticky;
+    top: 0;
+}
+
+.sidebar .logo {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.sidebar nav {
+    flex: 1;
+}
+
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    padding: 12px 15px;
+    margin-bottom: 10px;
+    text-decoration: none;
+    color: #1e2a78;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: 0.3s;
+    gap: 10px;
+}
+
+.sidebar nav a.active {
+    background: #1e2a78;
+    color: white;
+}
+
+.sidebar nav a:hover:not(.active) {
+    background: rgba(30, 42, 120, 0.1);
+}
+
+.logout-container {
+    margin-top: auto;
+}
+
+.btn-logout {
+    display: block;
+    background: #1e2a78;
+    color: white;
+    text-align: center;
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-logout:hover {
+    background: #151d54;
+}
+
+/* ===== HEADER ===== */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.search-container {
+    background: #1e2a78;
+    border-radius: 20px;
+    padding: 5px 20px;
+    display: flex;
+    align-items: center;
+    width: 300px;
+}
+
+.search-container input {
+    background: transparent;
+    border: none;
+    color: white;
+    padding: 8px;
+    width: 100%;
+    outline: none;
+}
+
+.search-container input::placeholder {
+    color: #aeb4d4;
+}
+
+.profile-icon img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: white;
+    padding: 2px;
+    border: 2px solid #1e2a78;
+}
+
+/* ===== DASHBOARD ELEMENTS ===== */
+.welcome-banner {
+    background: #1e2a78;
+    color: white;
+    padding: 40px;
+    border-radius: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.welcome-banner h1 {
+    font-size: 42px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.welcome-banner .sparkle {
+    font-size: 20px;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+/* ===== GRID BUKU ===== */
+.section-title {
+    color: #1e2a78;
+    margin-bottom: 20px;
+    font-size: 24px;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.book-item {
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+.book-item:hover {
+    transform: translateY(-5px);
+}
+
+.book-cover-wrapper {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    margin-bottom: 10px;
+    border: 1px solid #dce6f2;
+}
+
+.book-cover-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.book-info-text {
+    text-align: center;
+}
+
+.book-info-text .title {
+    font-weight: bold;
+    font-size: 14px;
+    display: block;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.book-info-text .author {
+    font-size: 12px;
+    color: #666;
+    display: block;
+}
+
+/* ===== CATALOG STYLES (MOCKUP) ===== */
+
+.catalog-header-title {
+    text-align: center;
+    font-size: 56px;
+    color: #1e2a78;
+    margin: 30px 0 50px;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+.category-label {
+    font-size: 32px;
+    color: #1e2a78;
+    margin-bottom: 30px;
+    font-weight: 500;
+}
+
+/* Grid khusus katalog - 3 kolom sesuai mockup */
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+/* Kartu Buku di Katalog (Horizontal Layout) */
+.catalog-book-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: 0.3s;
+}
+
+.catalog-book-card:hover {
+    transform: translateX(5px);
+}
+
+.catalog-book-cover {
+    width: 110px;
+    height: 150px;
+    background: #fff;
+    border-radius: 4px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 1px solid #dce6f2;
+}
+
+.catalog-book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.catalog-book-info .title {
+    font-weight: bold;
+    font-size: 18px;
+    color: #000;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.catalog-book-info .author {
+    font-size: 14px;
+    color: #666;
+    display: block;
+}
+
+/* Genre Selection (Mode Awal) */
+.genre-selection-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+.genre-card-item {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    text-decoration: none;
+    color: #1e2a78;
+    border: 2px solid #1e2a78;
+    transition: 0.3s;
+}
+
+.genre-card-item:hover {
+    background: #1e2a78;
+    color: white;
+}
+
+.genre-card-item img {
+    width: 80px;
+    margin-bottom: 15px;
+}
+
+.btn-back-pill {
+    display: inline-block;
+    padding: 8px 20px;
+    background: #1e2a78;
+    color: white;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-top: 20px;
+}
+
+/* DETAIL & COMMENT (Existing styles adjustment) */
+.detail-wrapper {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+/* ===== MY LIBRARY STYLES ===== */
+
+.library-header-title {
+    text-align: center;
+    font-size: 56px;
+    color: #1e2a78;
+    margin: 30px 0 10px;
+    font-weight: 400;
+}
+
+.library-subtitle {
+    font-size: 20px;
+    color: #1e2a78;
+    margin-bottom: 30px;
+    margin-left: 20px;
+}
+
+/* Grid 2 kolom sesuai mockup */
+.library-grid-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+    padding: 20px;
+}
+
+.library-card-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: transparent; /* Background mengikuti body sesuai mockup */
+    padding: 10px;
+    border-radius: 15px;
+}
+
+.library-book-cover {
+    width: 90px;
+    height: 120px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.library-book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.library-book-details {
+    flex: 1;
+}
+
+.library-book-details .title {
+    font-weight: bold;
+    font-size: 18px;
+    color: #1e2a78;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.library-book-details .info-text {
+    font-size: 14px;
+    color: #555;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.library-book-details .last-read {
+    font-size: 13px;
+    color: #888;
+}
+
+.library-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Tombol Continue (Biru Muda) */
+.btn-lib-continue {
+    background: #a9e1f5;
+    color: #1e2a78;
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* Tombol Complete (Biru Tua) */
+.btn-lib-complete {
+    background: #1e2a78;
+    color: white;
+    padding: 8px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+/* Tombol Delete (Ikon Tong Sampah Merah) */
+.btn-lib-delete {
+    background: #eb4d4b;
+    color: white;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+/* CSS CATALOG & DASHBOARD (Existing) */
+.catalog-header-title {
+    text-align: center;
+    font-size: 56px;
+    color: #1e2a78;
+    margin: 30px 0 50px;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.detail-wrapper {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+}
+
+/* ===== SETTINGS ===== */
+
+.settings-header-title {
+    text-align: center;
+    font-size: 52px;
+    color: #1e2a78;
+    margin: 40px 0 60px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+.settings-main-wrapper {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 80px; /* Jarak antara foto dan form */
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- BAGIAN FOTO PROFIL (KIRI) --- */
+.settings-left-section {
+    flex-shrink: 0;
+    margin-top: 20px;
+}
+
+.profile-avatar-container {
+    position: relative;
+    width: 180px;
+    height: 180px;
+}
+
+.profile-avatar-img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    background: white;
+    box-shadow: 0 10px 30px rgba(30, 42, 120, 0.1);
+    border: 4px solid white;
+}
+
+.camera-badge {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: #1e2a78;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border: 4px solid #eef5ff; /* Biar menyatu dengan bg body */
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s ease;
+}
+
+.camera-badge:hover {
+    transform: scale(1.1);
+}
+
+.camera-badge .icon {
+    color: white;
+    font-size: 20px;
+}
+
+/* --- BAGIAN FORM (KANAN) --- */
+.settings-right-section {
+    flex: 1;
+    max-width: 600px;
+}
+
+.settings-input-group {
+    margin-bottom: 30px;
+}
+
+.settings-input-group label {
+    display: block;
+    font-size: 16px;
+    color: #1e2a78;
+    margin-bottom: 12px;
+    font-weight: 500;
+    padding-left: 10px;
+}
+
+.input-with-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-with-icon input {
+    width: 100%;
+    padding: 14px 25px;
+    padding-right: 55px;
+    border-radius: 15px; /* Pill shape sesuai mockup */
+    border: 1.5px solid #1e2a78;
+    background: white;
+    font-size: 16px;
+    outline: none;
+    color: #1e2a78;
+    transition: box-shadow 0.3s ease;
+}
+
+.input-with-icon input:focus {
+    box-shadow: 0 0 0 4px rgba(30, 42, 120, 0.1);
+}
+
+.input-with-icon input::placeholder {
+    color: #d1d8e0;
+}
+
+.edit-icon {
+    position: absolute;
+    right: 20px;
+    color: #1e2a78;
+    font-size: 18px;
+    pointer-events: none; /* Biar input tetap bisa diklik */
+}
+
+/* --- TOMBOL LOGOUT --- */
+.settings-footer-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 40px;
+}
+
+.btn-logout-pill {
+    background: #1e2a78;
+    color: white;
+    padding: 12px 35px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(30, 42, 120, 0.3);
+}
+
+.btn-logout-pill:hover {
+    background: #151d54;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(30, 42, 120, 0.4);
+}
+
+/* ==== ADMIN ===*/
+
+.admin-header-title {
+    text-align: center;
+    font-size: 52px;
+    color: #1e2a78;
+    margin: 20px 0 40px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+
+/* Tab System */
+.admin-tabs {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #dce6f2;
+    padding-left: 20px;
+}
+
+.admin-tab-item {
+    text-decoration: none;
+    color: #1e2a78;
+    font-size: 20px;
+    padding-bottom: 10px;
+    position: relative;
+    transition: 0.3s;
+}
+
+.admin-tab-item.active {
+    font-weight: bold;
+}
+
+.admin-tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #1e2a78;
+    border-radius: 2px;
+}
+
+/* Form Layout */
+.admin-form-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.admin-form-row {
+    display: flex;
+    gap: 30px;
+    margin-bottom: 25px;
+}
+
+.admin-input-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.admin-input-group label {
+    font-size: 16px;
+    color: #333;
+    font-weight: 500;
+}
+
+.admin-input-group input, 
+.admin-input-group select, 
+.admin-input-group textarea {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 15px;
+    border: 1.5px solid #1e2a78;
+    background: white;
+    font-size: 16px;
+    outline: none;
+    color: #1e2a78;
+}
+
+.admin-input-group textarea {
+    min-height: 150px;
+    resize: vertical;
+}
+
+/* Dynamic Rows (Genre & TOC) */
+.dynamic-row {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 10px;
+}
+
+.dynamic-row select, 
+.dynamic-row input {
+    flex: 1;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-circle {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    color: white;
+    transition: 0.2s;
+}
+
+.btn-add {
+    background: #2e5bff;
+}
+
+.btn-remove {
+    background: #eb4d4b;
+}
+
+.btn-add:hover { background: #1c45e0; }
+.btn-remove:hover { background: #d63031; }
+
+/* Publish Button */
+.admin-form-footer {
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 40px;
+}
+
+.btn-publish {
+    background: #1e2a78;
+    color: white;
+    padding: 12px 40px;
+    border-radius: 30px;
+    border: none;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-publish:hover {
+    background: #151d54;
+    transform: translateY(-2px);
+}
+
+.admin-list-container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.admin-list-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.admin-tabs {
+    display: flex;
+    gap: 30px;
+}
+
+.admin-tab-item {
+    text-decoration: none;
+    color: #1e2a78;
+    font-size: 18px;
+    padding-bottom: 8px;
+    position: relative;
+}
+
+.admin-tab-item.active {
+    font-weight: bold;
+}
+
+.admin-tab-item.active::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #1e2a78;
+    border-radius: 2px;
+}
+
+.admin-list-divider {
+    height: 2px;
+    background: #dce6f2;
+    margin-bottom: 30px;
+}
+
+/* Perbaikan Grid List Buku Admin */
+.admin-book-list-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* JADI 2 KOLOM */
+    column-gap: 60px;
+    row-gap: 30px;
+}
+
+.admin-book-list-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #dce6f2;
+}
+
+.book-row-left {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.admin-list-cover {
+    width: 80px;
+    height: 110px;
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.admin-list-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.admin-list-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.admin-list-info .title {
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.admin-list-info .author {
+    font-size: 15px;
+    color: #555;
+}
+
+.admin-list-info .genres {
+    font-size: 13px;
+    color: #888;
+}
+
+/* Tombol Aksi Bulat Admin */
+.admin-list-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.btn-circle-action {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #4b7bec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+.btn-circle-action:hover {
+    transform: scale(1.1);
+    background: #1e2a78;
+}
+
+.btn-circle-action.delete {
+    background: #6c88c8;
+}
+
+/* Form Add Book (Pill Styles) */
+.admin-form-row {
+    display: flex;
+    gap: 20px;
+}
+
+.admin-input-group {
+    margin-bottom: 20px;
+}
+
+.admin-input-group input, 
+.admin-input-group select, 
+.admin-input-group textarea {
+    width: 100%;
+    padding: 12px 20px;
+    border-radius: 20px; /* JADI PILL */
+    border: 1.5px solid #1e2a78;
+    outline: none;
+    background: white;
+}
+
+/* ===== DETAIL PAGE STYLES ===== */
+.detail-nav-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 30px; 
+}
+
+.btn-back-arrow { 
+    font-size: 32px; 
+    text-decoration: none; 
+    color: #1e2a78; 
+}
+
+.detail-tabs { 
+    display: flex; 
+    gap: 30px; 
+}
+
+
+.tab-item { 
+    background: none; 
+    border: none; 
+    font-size: 20px; 
+    color: #888; 
+    cursor: pointer; 
+    padding-bottom: 5px; 
+    position: relative; 
+    text-decoration: none; 
+}
+
+.tab-item.active { 
+    color: #1e2a78; 
+    font-weight: bold; 
+}
+
+.tab-item.active::after { 
+    content: ''; 
+    position: absolute; 
+    bottom: 0; 
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #1e2a78;
+    border-radius: 2px; 
+}
+
+.detail-content-layout { 
+    display: flex;
+    gap: 60px;
+    align-items: flex-start; }
+
+.detail-info-side { 
+    flex: 1.5; }
+
+.book-title-large { 
+    font-size: 56px; 
+    font-family: 'Playfair Display', serif; 
+    color: #1e2a78; 
+    margin-bottom: 5px; }
+
+.book-author-name { 
+    font-size: 28px; 
+    color: #5d74a3; 
+    margin-bottom: 30px; 
+    font-weight: 400; }
+
+.genre-pill-list { 
+    display: flex; 
+    gap: 10px; 
+    margin-bottom: 30px; }
+
+.pill-item { 
+    background: #a9e1f5; 
+    color: #1e2a78; 
+    padding: 8px 25px; 
+    border-radius: 20px; 
+    font-weight: 500; }
+    
+.synopsis-box-container { background: rgba(255, 255, 255, 0.4); border-radius: 25px; padding: 30px; margin-bottom: 30px; }
+.synopsis-text { font-size: 17px; line-height: 1.8; color: #333; max-height: 250px; overflow-y: auto; padding-right: 15px; }
+.btn-continue-pill { background: #1e2a78; color: white; text-decoration: none; padding: 15px 40px; border-radius: 30px; font-weight: bold; }
+.book-3d-container { width: 320px; perspective: 1000px; }
+.book-3d-container img { width: 100%; height: auto; border-radius: 5px 15px 15px 5px; box-shadow: 20px 20px 40px rgba(0,0,0,0.2); transform: rotateY(-15deg) rotateX(5deg); border-left: 8px solid #333; }
